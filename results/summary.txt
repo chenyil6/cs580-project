@@ -1,0 +1,27 @@
+Environment: {'platform': 'macOS-27.2.1-arm64-arm-64bit', 'machine': 'arm64', 'python': '3.11.2', 'repeats': 5}
+
+[problem1]
+  output_size: 120400
+  matches_nested_loop_reference: True
+  hash_join_seconds_median: 7.126 ms
+
+[problem4]
+  dataset: problem4_random_4line
+  output_size: 193
+  same_results_p2_p3: True
+  p2_yannakakis_seconds_median: 0.369 ms
+  p2_join_phase_intermediate_sizes: [193, 193, 193]
+  p3_binary_join_seconds_median: 0.442 ms
+  p3_intermediate_sizes: [193, 193, 193]
+  speedup_p3_over_p2: 1.20
+
+[problem5]
+  dataset: problem5_selective_4line
+  output_size: 500
+  same_results_p2_p3: True
+  p2_yannakakis_seconds_median: 1.827 ms
+  p2_join_phase_intermediate_sizes: [500, 500, 500]
+  p3_binary_join_seconds_median: 609.718 ms
+  p3_intermediate_sizes: [2025500, 2025500, 500]
+  speedup_p3_over_p2: 333.73
+

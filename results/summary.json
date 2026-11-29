@@ -1,0 +1,84 @@
+{
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.11.2",
+    "repeats": 5
+  },
+  "problem1": {
+    "output_size": 120400,
+    "matches_nested_loop_reference": true,
+    "hash_join_seconds_median": 0.007126249955035746,
+    "hash_join_seconds_all": [
+      0.007541749975644052,
+      0.0070187089731916785,
+      0.007438374916091561,
+      0.007126249955035746,
+      0.007053583045490086
+    ]
+  },
+  "problem4": {
+    "dataset": "problem4_random_4line",
+    "output_size": 193,
+    "same_results_p2_p3": true,
+    "p2_yannakakis_seconds_median": 0.0003690000157803297,
+    "p2_yannakakis_seconds_all": [
+      0.0004344580229371786,
+      0.0005685420474037528,
+      0.0003690000157803297,
+      0.00035870797000825405,
+      0.00035075005143880844
+    ],
+    "p2_join_phase_intermediate_sizes": [
+      193,
+      193,
+      193
+    ],
+    "p3_binary_join_seconds_median": 0.0004418339813128114,
+    "p3_binary_join_seconds_all": [
+      0.0004487079568207264,
+      0.0004347090143710375,
+      0.0005180001026019454,
+      0.0004418339813128114,
+      0.0004349170485511422
+    ],
+    "p3_intermediate_sizes": [
+      193,
+      193,
+      193
+    ],
+    "speedup_p3_over_p2": 1.1973820119721639
+  },
+  "problem5": {
+    "dataset": "problem5_selective_4line",
+    "output_size": 500,
+    "same_results_p2_p3": true,
+    "p2_yannakakis_seconds_median": 0.0018269579159095883,
+    "p2_yannakakis_seconds_all": [
+      0.0018982921028509736,
+      0.0018254159949719906,
+      0.0018269579159095883,
+      0.0018197919707745314,
+      0.00239462498575449
+    ],
+    "p2_join_phase_intermediate_sizes": [
+      500,
+      500,
+      500
+    ],
+    "p3_binary_join_seconds_median": 0.6097181249642745,
+    "p3_binary_join_seconds_all": [
+      0.6097181249642745,
+      0.635126042063348,
+      0.5617800420150161,
+      0.587339207995683,
+      0.6139282499207184
+    ],
+    "p3_intermediate_sizes": [
+      2025500,
+      2025500,
+      500
+    ],
+    "speedup_p3_over_p2": 333.73408311965073
+  }
+}
