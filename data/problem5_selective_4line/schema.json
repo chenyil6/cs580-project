@@ -1,0 +1,43 @@
+{
+  "name": "problem5_selective_4line",
+  "format": "two space-separated signed integers; no header",
+  "semantics": "set",
+  "relations": [
+    {
+      "file": "R1.txt",
+      "attributes": [
+        "A1",
+        "A2"
+      ],
+      "rows": 5000,
+      "sha256": "263f737838412408760ef47f735e0405d9e3d45075adf70a6025603c98ac2d16"
+    },
+    {
+      "file": "R2.txt",
+      "attributes": [
+        "A2",
+        "A3"
+      ],
+      "rows": 5000,
+      "sha256": "0706a0a491677f3a6c1923891d405ba2f2e47b5ecdc50ccb809ba048ef852764"
+    },
+    {
+      "file": "R3.txt",
+      "attributes": [
+        "A3",
+        "A4"
+      ],
+      "rows": 5000,
+      "sha256": "c3e500e3a844334888833a9ca797e73438a9df1e2186ec74783abd9b93e64243"
+    },
+    {
+      "file": "R4.txt",
+      "attributes": [
+        "A4",
+        "A5"
+      ],
+      "rows": 5000,
+      "sha256": "03b64d989bc7dea02420dc5297812ded8dd1e63cbb7e5c9ca79fcc6ca7afaf0a"
+    }
+  ]
+}

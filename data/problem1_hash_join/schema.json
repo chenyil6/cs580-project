@@ -1,0 +1,25 @@
+{
+  "name": "problem1_hash_join",
+  "format": "two space-separated signed integers; no header",
+  "semantics": "set",
+  "relations": [
+    {
+      "file": "R1.txt",
+      "attributes": [
+        "A",
+        "B"
+      ],
+      "rows": 1000,
+      "sha256": "4536558c295c2509c3043e73ebe19544098f2074059f4ec183315b59a8f7df27"
+    },
+    {
+      "file": "R2.txt",
+      "attributes": [
+        "B",
+        "C"
+      ],
+      "rows": 1000,
+      "sha256": "17c3000975f493f9e196f8965e25f59dddb43e2bbedec41426772b540eaf581e"
+    }
+  ]
+}

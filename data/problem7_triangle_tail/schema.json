@@ -1,0 +1,97 @@
+{
+  "name": "problem7_triangle_tail",
+  "format": "two space-separated signed integers; no header",
+  "semantics": "set",
+  "relations": [
+    {
+      "file": "R1.txt",
+      "attributes": [
+        "A1",
+        "A2"
+      ],
+      "rows": 500,
+      "sha256": "c9fbc3ba0220de0dc81dd9bb60308856d4195f3d99bb44a454ae047343499f9d"
+    },
+    {
+      "file": "R2.txt",
+      "attributes": [
+        "A2",
+        "A3"
+      ],
+      "rows": 500,
+      "sha256": "46033b32dadbb8d17b09c827201510fad599c097cf631cb2130f006adc1cbcac"
+    },
+    {
+      "file": "R3.txt",
+      "attributes": [
+        "A1",
+        "A3"
+      ],
+      "rows": 500,
+      "sha256": "b7aa71ed6eaa442d3824509c1f54c1c6bc9d6601c696d9012aa73a3a7e427aa7"
+    },
+    {
+      "file": "R4.txt",
+      "attributes": [
+        "A3",
+        "A4"
+      ],
+      "rows": 500,
+      "sha256": "86aa1ad678f83e2ae3a8dc4e1e964de3580ab437e3aa45ac057544380c96a71b"
+    },
+    {
+      "file": "R5.txt",
+      "attributes": [
+        "A4",
+        "A5"
+      ],
+      "rows": 500,
+      "sha256": "16d92035f6743e43371ded1b0588996f62ba56939cb54de2a493a4b731eff9b4"
+    },
+    {
+      "file": "R6.txt",
+      "attributes": [
+        "A5",
+        "A6"
+      ],
+      "rows": 500,
+      "sha256": "1ea519dc2eea2edc61c9a79613a662998be89196cc4573e15f523fef3a03dd6c"
+    },
+    {
+      "file": "R7.txt",
+      "attributes": [
+        "A6",
+        "A7"
+      ],
+      "rows": 500,
+      "sha256": "a7544b65fb55544b4c3aed9ac0c67f59cfd6c27b407a1a6b09cf0b13a918b6fa"
+    },
+    {
+      "file": "R8.txt",
+      "attributes": [
+        "A7",
+        "A8"
+      ],
+      "rows": 500,
+      "sha256": "dca28d8e2bf47d1fc7d71718aa5998e534d2ef94af7c096623b1665499f79bb1"
+    },
+    {
+      "file": "R9.txt",
+      "attributes": [
+        "A8",
+        "A9"
+      ],
+      "rows": 500,
+      "sha256": "d379ef9f959a442763b1e7cee9acca3ae0072659168fe93f62491dabff1bb300"
+    },
+    {
+      "file": "R10.txt",
+      "attributes": [
+        "A9",
+        "A10"
+      ],
+      "rows": 500,
+      "sha256": "dd5b657bdd2357ec8d4d1239f2f17209e5deeeb76be796958e61b0353d4ececc"
+    }
+  ]
+}
