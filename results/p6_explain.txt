@@ -1,0 +1,44 @@
+===== no_index: EXPLAIN FORMAT=TREE =====
+-> Inner hash join (r4.A4 = r3.A4)  (cost=626e+9 rows=625e+9)
+    -> Table scan on R4  (cost=298e-6 rows=5000)
+    -> Hash
+        -> Inner hash join (r3.A3 = r2.A3)  (cost=1.25e+9 rows=1.25e+9)
+            -> Table scan on R3  (cost=220e-6 rows=5000)
+            -> Hash
+                -> Inner hash join (r2.A2 = r1.A2)  (cost=2.5e+6 rows=2.5e+6)
+                    -> Table scan on R2  (cost=0.0107 rows=5000)
+                    -> Hash
+                        -> Table scan on R1  (cost=503 rows=5000)
+
+
+===== no_index: EXPLAIN ANALYZE =====
+-> Inner hash join (r4.A4 = r3.A4)  (cost=626e+9 rows=625e+9) (actual time=515..735 rows=500 loops=1)
+    -> Table scan on R4  (cost=298e-6 rows=5000) (actual time=0.0178..0.986 rows=5000 loops=1)
+    -> Hash
+        -> Inner hash join (r3.A3 = r2.A3)  (cost=1.25e+9 rows=1.25e+9) (actual time=189..383 rows=2.03e+6 loops=1)
+            -> Table scan on R3  (cost=220e-6 rows=5000) (actual time=0.0105..1.02 rows=5000 loops=1)
+            -> Hash
+                -> Inner hash join (r2.A2 = r1.A2)  (cost=2.5e+6 rows=2.5e+6) (actual time=1.25..53.7 rows=2.03e+6 loops=1)
+                    -> Table scan on R2  (cost=0.0107 rows=5000) (actual time=0.00387..1.68 rows=5000 loops=1)
+                    -> Hash
+                        -> Table scan on R1  (cost=503 rows=5000) (actual time=0.015..0.966 rows=5000 loops=1)
+
+
+===== with_index: EXPLAIN FORMAT=TREE =====
+-> Nested loop inner join  (cost=21160 rows=49020)
+    -> Nested loop inner join  (cost=4003 rows=5000)
+        -> Nested loop inner join  (cost=2253 rows=5000)
+            -> Table scan on R2  (cost=503 rows=5000)
+            -> Index lookup on R3 using idx_R3_A3 (A3 = r2.A3)  (cost=0.25 rows=1)
+        -> Index lookup on R4 using idx_R4_A4 (A4 = r3.A4)  (cost=0.25 rows=1)
+    -> Index lookup on R1 using idx_R1_A2 (A2 = r2.A2)  (cost=2.45 rows=9.8)
+
+
+===== with_index: EXPLAIN ANALYZE =====
+-> Nested loop inner join  (cost=21160 rows=49020) (actual time=0.0672..11.3 rows=500 loops=1)
+    -> Nested loop inner join  (cost=4003 rows=5000) (actual time=0.0646..10.6 rows=500 loops=1)
+        -> Nested loop inner join  (cost=2253 rows=5000) (actual time=0.0128..7.59 rows=5000 loops=1)
+            -> Table scan on R2  (cost=503 rows=5000) (actual time=0.00788..1.05 rows=5000 loops=1)
+            -> Index lookup on R3 using idx_R3_A3 (A3 = r2.A3)  (cost=0.25 rows=1) (actual time=0.00101..0.00121 rows=1 loops=5000)
+        -> Index lookup on R4 using idx_R4_A4 (A4 = r3.A4)  (cost=0.25 rows=1) (actual time=524e-6..543e-6 rows=0.1 loops=5000)
+    -> Index lookup on R1 using idx_R1_A2 (A2 = r2.A2)  (cost=2.45 rows=9.8) (actual time=0.00107..0.00127 rows=1 loops=500)

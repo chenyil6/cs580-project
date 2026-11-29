@@ -1,0 +1,461 @@
+{
+  "rows": [
+    {
+      "d": 25,
+      "heavy": 10,
+      "light": 500,
+      "N": 750,
+      "out": 500,
+      "r12": 6750,
+      "p2": {
+        "median": 0.000940999947488308,
+        "all": [
+          0.0009873340604826808,
+          0.000940999947488308,
+          0.0008462079567834735,
+          0.0008635000558570027,
+          0.000971625093370676
+        ]
+      },
+      "p3": {
+        "median": 0.0023440419463440776,
+        "all": [
+          0.002376207965426147,
+          0.002576499944552779,
+          0.00223687500692904,
+          0.0021707919659093022,
+          0.0023440419463440776
+        ]
+      },
+      "p3_intermediates": [
+        6750,
+        6750,
+        500
+      ],
+      "mysql": {
+        "no_index": {
+          "median": 0.0041712920647114515,
+          "all": [
+            0.0041712920647114515,
+            0.003766917041502893,
+            0.0036321249790489674,
+            0.007912833942100406,
+            0.004252915969118476
+          ],
+          "plan": "-> Inner hash join (r4.A4 = r3.A4)  (cost=321e+6 rows=316e+6)\n    -> Table scan on R4  (cost=93.6e-6 rows=750)\n    -> Hash\n        -> Inner hash join (r3.A3 = r2.A3)  (cost=4.28e+6 rows=4.22e+6)\n            -> Table scan on R3  (cost=212e-6 rows=750)\n            -> Hash\n                -> Inner hash join (r2.A2 = r1.A2)  (cost=56327 rows=56250)\n                    -> Table scan on R2  (cost=0.0114 rows=750)\n                    -> Hash\n                        -> Table scan on R1  (cost=76 rows=750)\n"
+        },
+        "with_index": {
+          "median": 0.0038791660917922854,
+          "all": [
+            0.003876082948409021,
+            0.0038387919776141644,
+            0.003994041937403381,
+            0.0038791660917922854,
+            0.003886749967932701
+          ],
+          "plan": "-> Nested loop inner join  (cost=987 rows=1103)\n    -> Nested loop inner join  (cost=601 rows=750)\n        -> Nested loop inner join  (cost=338 rows=750)\n            -> Table scan on R2  (cost=76 rows=750)\n            -> Index lookup on R3 using idx_R3_A3 (A3 = r2.A3)  (cost=0.25 rows=1)\n        -> Index lookup on R4 using idx_R4_A4 (A4 = r3.A4)  (cost=0.25 rows=1)\n    -> Index lookup on R1 using idx_R1_A2 (A2 = r2.A2)  (cost=0.368 rows=1.47)\n"
+        }
+      }
+    },
+    {
+      "d": 50,
+      "heavy": 10,
+      "light": 500,
+      "N": 1000,
+      "out": 500,
+      "r12": 25500,
+      "p2": {
+        "median": 0.0008681250037625432,
+        "all": [
+          0.0008681250037625432,
+          0.0010652500204741955,
+          0.0008331669960170984,
+          0.000851707998663187,
+          0.0008873749757185578
+        ]
+      },
+      "p3": {
+        "median": 0.006534583051688969,
+        "all": [
+          0.006534583051688969,
+          0.006905792048200965,
+          0.006332999910227954,
+          0.006277667009271681,
+          0.006749749998562038
+        ]
+      },
+      "p3_intermediates": [
+        25500,
+        25500,
+        500
+      ],
+      "mysql": {
+        "no_index": {
+          "median": 0.10731624998152256,
+          "all": [
+            0.12413891695905477,
+            0.10731624998152256,
+            0.10984408296644688,
+            0.09920599998440593,
+            0.09394445805810392
+          ],
+          "plan": "-> Inner hash join (r4.A4 = r3.A4)  (cost=1.01e+9 rows=1e+9)\n    -> Table scan on R4  (cost=92.7e-6 rows=1000)\n    -> Hash\n        -> Inner hash join (r3.A3 = r2.A3)  (cost=10.1e+6 rows=10e+6)\n            -> Table scan on R3  (cost=171e-6 rows=1000)\n            -> Hash\n                -> Inner hash join (r2.A2 = r1.A2)  (cost=100102 rows=100000)\n                    -> Table scan on R2  (cost=0.011 rows=1000)\n                    -> Hash\n                        -> Table scan on R1  (cost=101 rows=1000)\n"
+        },
+        "with_index": {
+          "median": 0.007828457979485393,
+          "all": [
+            0.007828457979485393,
+            0.009253959055058658,
+            0.005788708105683327,
+            0.005603541969321668,
+            0.008407541085034609
+          ],
+          "plan": "-> Nested loop inner join  (cost=1487 rows=1961)\n    -> Nested loop inner join  (cost=801 rows=1000)\n        -> Nested loop inner join  (cost=451 rows=1000)\n            -> Table scan on R2  (cost=101 rows=1000)\n            -> Index lookup on R3 using idx_R3_A3 (A3 = r2.A3)  (cost=0.25 rows=1)\n        -> Index lookup on R4 using idx_R4_A4 (A4 = r3.A4)  (cost=0.25 rows=1)\n    -> Index lookup on R1 using idx_R1_A2 (A2 = r2.A2)  (cost=0.49 rows=1.96)\n"
+        }
+      }
+    },
+    {
+      "d": 100,
+      "heavy": 10,
+      "light": 500,
+      "N": 1500,
+      "out": 500,
+      "r12": 100500,
+      "p2": {
+        "median": 0.0015450000064447522,
+        "all": [
+          0.0019634589552879333,
+          0.0018363749841228127,
+          0.0015450000064447522,
+          0.0014422909589484334,
+          0.0014511250192299485
+        ]
+      },
+      "p3": {
+        "median": 0.023726208019070327,
+        "all": [
+          0.02399812510702759,
+          0.023425583029165864,
+          0.023358291015028954,
+          0.023956833058036864,
+          0.023726208019070327
+        ]
+      },
+      "p3_intermediates": [
+        100500,
+        100500,
+        500
+      ],
+      "mysql": {
+        "no_index": {
+          "median": 0.13279245898593217,
+          "all": [
+            0.1600089588901028,
+            0.12899570795707405,
+            0.13279245898593217,
+            0.14440479199402034,
+            0.12909283302724361
+          ],
+          "plan": "-> Inner hash join (r4.A4 = r3.A4)  (cost=5.1e+9 rows=5.06e+9)\n    -> Table scan on R4  (cost=115e-6 rows=1500)\n    -> Hash\n        -> Inner hash join (r3.A3 = r2.A3)  (cost=34e+6 rows=33.8e+6)\n            -> Table scan on R3  (cost=149e-6 rows=1500)\n            -> Hash\n                -> Inner hash join (r2.A2 = r1.A2)  (cost=225153 rows=225000)\n                    -> Table scan on R2  (cost=0.0109 rows=1500)\n                    -> Hash\n                        -> Table scan on R1  (cost=151 rows=1500)\n"
+        },
+        "with_index": {
+          "median": 0.007988540921360254,
+          "all": [
+            0.007476042024791241,
+            0.009905375074595213,
+            0.009351667016744614,
+            0.006961792008951306,
+            0.007988540921360254
+          ],
+          "plan": "-> Nested loop inner join  (cost=2745 rows=4412)\n    -> Nested loop inner join  (cost=1201 rows=1500)\n        -> Nested loop inner join  (cost=676 rows=1500)\n            -> Table scan on R2  (cost=151 rows=1500)\n            -> Index lookup on R3 using idx_R3_A3 (A3 = r2.A3)  (cost=0.25 rows=1)\n        -> Index lookup on R4 using idx_R4_A4 (A4 = r3.A4)  (cost=0.25 rows=1)\n    -> Index lookup on R1 using idx_R1_A2 (A2 = r2.A2)  (cost=0.735 rows=2.94)\n"
+        }
+      }
+    },
+    {
+      "d": 200,
+      "heavy": 10,
+      "light": 500,
+      "N": 2500,
+      "out": 500,
+      "r12": 400500,
+      "p2": {
+        "median": 0.001881083007901907,
+        "all": [
+          0.002890500007197261,
+          0.002453999943099916,
+          0.001881083007901907,
+          0.001830458058975637,
+          0.0018273330060765147
+        ]
+      },
+      "p3": {
+        "median": 0.09944162494502962,
+        "all": [
+          0.09941554209217429,
+          0.09944162494502962,
+          0.10068320797290653,
+          0.09927970904391259,
+          0.10158249991945922
+        ]
+      },
+      "p3_intermediates": [
+        400500,
+        400500,
+        500
+      ],
+      "mysql": {
+        "no_index": {
+          "median": 0.3581246250541881,
+          "all": [
+            0.627041207975708,
+            0.7561895420076326,
+            0.23868395807221532,
+            0.21353516599629074,
+            0.3581246250541881
+          ],
+          "plan": "-> Inner hash join (r4.A4 = r3.A4)  (cost=39.2e+9 rows=39.1e+9)\n    -> Table scan on R4  (cost=160e-6 rows=2500)\n    -> Hash\n        -> Inner hash join (r3.A3 = r2.A3)  (cost=157e+6 rows=156e+6)\n            -> Table scan on R3  (cost=150e-6 rows=2500)\n            -> Hash\n                -> Inner hash join (r2.A2 = r1.A2)  (cost=625254 rows=625000)\n                    -> Table scan on R2  (cost=0.0108 rows=2500)\n                    -> Hash\n                        -> Table scan on R1  (cost=252 rows=2500)\n"
+        },
+        "with_index": {
+          "median": 0.012364667025394738,
+          "all": [
+            0.011501083034090698,
+            0.011720624985173345,
+            0.012364667025394738,
+            0.014187750057317317,
+            0.014252916094847023
+          ],
+          "plan": "-> Nested loop inner join  (cost=6291 rows=12255)\n    -> Nested loop inner join  (cost=2002 rows=2500)\n        -> Nested loop inner join  (cost=1127 rows=2500)\n            -> Table scan on R2  (cost=252 rows=2500)\n            -> Index lookup on R3 using idx_R3_A3 (A3 = r2.A3)  (cost=0.25 rows=1)\n        -> Index lookup on R4 using idx_R4_A4 (A4 = r3.A4)  (cost=0.25 rows=1)\n    -> Index lookup on R1 using idx_R1_A2 (A2 = r2.A2)  (cost=1.23 rows=4.9)\n"
+        }
+      }
+    },
+    {
+      "d": 300,
+      "heavy": 10,
+      "light": 500,
+      "N": 3500,
+      "out": 500,
+      "r12": 900500,
+      "p2": {
+        "median": 0.0026967920130118728,
+        "all": [
+          0.0026967920130118728,
+          0.003169083036482334,
+          0.0022644170094281435,
+          0.0017995840171352029,
+          0.0030516250990331173
+        ]
+      },
+      "p3": {
+        "median": 0.23877870803698897,
+        "all": [
+          0.24344099999871105,
+          0.23798691702540964,
+          0.23744504200294614,
+          0.24102549999952316,
+          0.23877870803698897
+        ]
+      },
+      "p3_intermediates": [
+        900500,
+        900500,
+        500
+      ],
+      "mysql": {
+        "no_index": {
+          "median": 0.40049999998882413,
+          "all": [
+            0.5431282910285518,
+            0.40049999998882413,
+            0.39777054206933826,
+            0.4218998330179602,
+            0.38296183303464204
+          ],
+          "plan": "-> Inner hash join (r4.A4 = r3.A4)  (cost=150e+9 rows=150e+9)\n    -> Table scan on R4  (cost=206e-6 rows=3500)\n    -> Hash\n        -> Inner hash join (r3.A3 = r2.A3)  (cost=430e+6 rows=429e+6)\n            -> Table scan on R3  (cost=168e-6 rows=3500)\n            -> Hash\n                -> Inner hash join (r2.A2 = r1.A2)  (cost=1.23e+6 rows=1.23e+6)\n                    -> Table scan on R2  (cost=0.0107 rows=3500)\n                    -> Hash\n                        -> Table scan on R1  (cost=352 rows=3500)\n"
+        },
+        "with_index": {
+          "median": 0.01625987491570413,
+          "all": [
+            0.01791854202747345,
+            0.01625987491570413,
+            0.015056750038638711,
+            0.016264332924038172,
+            0.014596041990444064
+          ],
+          "plan": "-> Nested loop inner join  (cost=11209 rows=24020)\n    -> Nested loop inner join  (cost=2802 rows=3500)\n        -> Nested loop inner join  (cost=1577 rows=3500)\n            -> Table scan on R2  (cost=352 rows=3500)\n            -> Index lookup on R3 using idx_R3_A3 (A3 = r2.A3)  (cost=0.25 rows=1)\n        -> Index lookup on R4 using idx_R4_A4 (A4 = r3.A4)  (cost=0.25 rows=1)\n    -> Index lookup on R1 using idx_R1_A2 (A2 = r2.A2)  (cost=1.72 rows=6.86)\n"
+        }
+      }
+    },
+    {
+      "d": 450,
+      "heavy": 10,
+      "light": 500,
+      "N": 5000,
+      "out": 500,
+      "r12": 2025500,
+      "p2": {
+        "median": 0.0027939589926972985,
+        "all": [
+          0.0038711250526830554,
+          0.003166208043694496,
+          0.0027939589926972985,
+          0.002677624928764999,
+          0.00245591695420444
+        ]
+      },
+      "p3": {
+        "median": 0.5216852909652516,
+        "all": [
+          0.570316958008334,
+          0.5745016250293702,
+          0.5216852909652516,
+          0.5212395829148591,
+          0.5198215000564232
+        ]
+      },
+      "p3_intermediates": [
+        2025500,
+        2025500,
+        500
+      ],
+      "mysql": {
+        "no_index": {
+          "median": 0.8186682080850005,
+          "all": [
+            0.8280291670234874,
+            0.9805763339390978,
+            0.8186682080850005,
+            0.7762033339822665,
+            0.7858261249493808
+          ],
+          "plan": "-> Inner hash join (r4.A4 = r3.A4)  (cost=626e+9 rows=625e+9)\n    -> Table scan on R4  (cost=298e-6 rows=5000)\n    -> Hash\n        -> Inner hash join (r3.A3 = r2.A3)  (cost=1.25e+9 rows=1.25e+9)\n            -> Table scan on R3  (cost=220e-6 rows=5000)\n            -> Hash\n                -> Inner hash join (r2.A2 = r1.A2)  (cost=2.5e+6 rows=2.5e+6)\n                    -> Table scan on R2  (cost=0.0107 rows=5000)\n                    -> Hash\n                        -> Table scan on R1  (cost=503 rows=5000)\n"
+        },
+        "with_index": {
+          "median": 0.01830258301924914,
+          "all": [
+            0.01830258301924914,
+            0.01762429194059223,
+            0.01798562495969236,
+            0.01994312508031726,
+            0.024496500031091273
+          ],
+          "plan": "-> Nested loop inner join  (cost=21160 rows=49020)\n    -> Nested loop inner join  (cost=4003 rows=5000)\n        -> Nested loop inner join  (cost=2253 rows=5000)\n            -> Table scan on R2  (cost=503 rows=5000)\n            -> Index lookup on R3 using idx_R3_A3 (A3 = r2.A3)  (cost=0.25 rows=1)\n        -> Index lookup on R4 using idx_R4_A4 (A4 = r3.A4)  (cost=0.25 rows=1)\n    -> Index lookup on R1 using idx_R1_A2 (A2 = r2.A2)  (cost=2.45 rows=9.8)\n"
+        }
+      }
+    },
+    {
+      "d": 600,
+      "heavy": 10,
+      "light": 500,
+      "N": 6500,
+      "out": 500,
+      "r12": 3600500,
+      "p2": {
+        "median": 0.002966832951642573,
+        "all": [
+          0.0028716669185087085,
+          0.003607833990827203,
+          0.002966832951642573,
+          0.00380516704171896,
+          0.0029146249871701
+        ]
+      },
+      "p3": {
+        "median": 0.9787760829785839,
+        "all": [
+          0.9856105839135125,
+          0.9787760829785839,
+          0.9609567080624402,
+          0.9561375419143587,
+          0.9801745830336586
+        ]
+      },
+      "p3_intermediates": [
+        3600500,
+        3600500,
+        500
+      ],
+      "mysql": {
+        "no_index": {
+          "median": 1.221089708036743,
+          "all": [
+            1.1519083750899881,
+            1.1495211250148714,
+            1.221089708036743,
+            1.2889362920541316,
+            1.2342651250073686
+          ],
+          "plan": "-> Inner hash join (r4.A4 = r3.A4)  (cost=1.79e+12 rows=1.79e+12)\n    -> Table scan on R4  (cost=366e-6 rows=6500)\n    -> Hash\n        -> Inner hash join (r3.A3 = r2.A3)  (cost=2.75e+9 rows=2.75e+9)\n            -> Table scan on R3  (cost=260e-6 rows=6500)\n            -> Hash\n                -> Inner hash join (r2.A2 = r1.A2)  (cost=4.23e+6 rows=4.23e+6)\n                    -> Table scan on R2  (cost=0.0107 rows=6500)\n                    -> Hash\n                        -> Table scan on R1  (cost=654 rows=6500)\n"
+        },
+        "with_index": {
+          "median": 0.019851333927363157,
+          "all": [
+            0.025419792043976486,
+            0.02229216694831848,
+            0.019851333927363157,
+            0.01829216699115932,
+            0.017839417094364762
+          ],
+          "plan": "-> Nested loop inner join  (cost=34199 rows=82843)\n    -> Nested loop inner join  (cost=5204 rows=6500)\n        -> Nested loop inner join  (cost=2929 rows=6500)\n            -> Table scan on R2  (cost=654 rows=6500)\n            -> Index lookup on R3 using idx_R3_A3 (A3 = r2.A3)  (cost=0.25 rows=1)\n        -> Index lookup on R4 using idx_R4_A4 (A4 = r3.A4)  (cost=0.25 rows=1)\n    -> Index lookup on R1 using idx_R1_A2 (A2 = r2.A2)  (cost=3.19 rows=12.7)\n"
+        }
+      }
+    },
+    {
+      "d": 750,
+      "heavy": 10,
+      "light": 500,
+      "N": 8000,
+      "out": 500,
+      "r12": 5625500,
+      "p2": {
+        "median": 0.003945625037886202,
+        "all": [
+          0.004776707966811955,
+          0.003945625037886202,
+          0.003956459113396704,
+          0.0036347920540720224,
+          0.003319125040434301
+        ]
+      },
+      "p3": {
+        "median": 1.7597024170681834,
+        "all": [
+          1.7597024170681834,
+          1.4786611250601709,
+          1.9302881669718772,
+          1.8401425000047311,
+          1.5432962499326095
+        ]
+      },
+      "p3_intermediates": [
+        5625500,
+        5625500,
+        500
+      ],
+      "mysql": {
+        "no_index": {
+          "median": 1.95509712502826,
+          "all": [
+            1.7837217081105337,
+            2.039747625007294,
+            1.763188041979447,
+            2.065560416900553,
+            1.95509712502826
+          ],
+          "plan": "-> Inner hash join (r4.A4 = r3.A4)  (cost=4.1e+12 rows=4.1e+12)\n    -> Table scan on R4  (cost=435e-6 rows=8000)\n    -> Hash\n        -> Inner hash join (r3.A3 = r2.A3)  (cost=5.13e+9 rows=5.12e+9)\n            -> Table scan on R3  (cost=303e-6 rows=8000)\n            -> Hash\n                -> Inner hash join (r2.A2 = r1.A2)  (cost=6.4e+6 rows=6.4e+6)\n                    -> Table scan on R2  (cost=0.0107 rows=8000)\n                    -> Hash\n                        -> Table scan on R1  (cost=805 rows=8000)\n"
+        },
+        "with_index": {
+          "median": 0.023895374964922667,
+          "all": [
+            0.029167208005674183,
+            0.02650150004774332,
+            0.02204749989323318,
+            0.023895374964922667,
+            0.02194833301473409
+          ],
+          "plan": "-> Nested loop inner join  (cost=50326 rows=125490)\n    -> Nested loop inner join  (cost=6405 rows=8000)\n        -> Nested loop inner join  (cost=3605 rows=8000)\n            -> Table scan on R2  (cost=805 rows=8000)\n            -> Index lookup on R3 using idx_R3_A3 (A3 = r2.A3)  (cost=0.25 rows=1)\n        -> Index lookup on R4 using idx_R4_A4 (A4 = r3.A4)  (cost=0.25 rows=1)\n    -> Index lookup on R1 using idx_R1_A2 (A2 = r2.A2)  (cost=3.92 rows=15.7)\n"
+        }
+      }
+    }
+  ],
+  "mysql": true
+}

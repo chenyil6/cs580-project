@@ -1,0 +1,31 @@
+{
+  "mysql_version": "26.10.0",
+  "repeats": 5,
+  "python_p2_yannakakis_seconds_median": 0.0018250839784741402,
+  "python_p3_binary_join_seconds_median": 0.5771313339937478,
+  "output_size_expected": 500,
+  "no_index": {
+    "seconds_median": 0.6642370829358697,
+    "seconds_all": [
+      0.6621245839633048,
+      0.6642370829358697,
+      0.8488147079478949,
+      0.7891127089969814,
+      0.662944708019495
+    ],
+    "output_size": 500,
+    "same_results_as_python": true
+  },
+  "with_index": {
+    "seconds_median": 0.017746665980666876,
+    "seconds_all": [
+      0.019136083079501987,
+      0.01900762494187802,
+      0.017746665980666876,
+      0.01568554202094674,
+      0.015677207964472473
+    ],
+    "output_size": 500,
+    "same_results_as_python": true
+  }
+}
