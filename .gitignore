@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Course material that is not ours to redistribute, and local leftovers
+Project_CS580-5.pdf
+data.zip
+_to_delete/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs580joins"
+version = "1.0.0"
+description = "Hash join, Yannakakis, binary joins, GenericJoin and hypertree-decomposition-based evaluation, with the experiments of a CS 580 project"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Dehai Min" }, { name = "Huiyi Chen" }, { name = "Weihao Liu" }]
+requires-python = ">=3.9"
+dependencies = []  # the algorithms use the standard library only
+keywords = ["database", "join", "yannakakis", "worst-case optimal join", "hypertree decomposition"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Database",
+]
+
+[project.optional-dependencies]
+mysql = ["PyMySQL>=1.0"]
+figures = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "ruff>=0.4"]
+all = ["cs580joins[mysql,figures,dev]"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["UP006", "UP007", "UP035", "B905"]  # keep 3.9-compatible typing; zip(strict=) needs 3.10
+
+[tool.ruff.lint.isort]
+known-first-party = ["cs580joins"]
+known-local-folder = ["bruteforce"]
