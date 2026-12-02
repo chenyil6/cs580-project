@@ -1,14 +1,29 @@
-"""Synthetic line-join instance families for scaling experiments.
+"""Synthetic instance families used by the scaling experiments.
 
-``selective_line`` isolates heavy hitters and dangling tuples in a 4-line join.
-``dangling_chain`` grows a dangling block exponentially with the path length.
-Relations use set semantics. Values in different blocks are separated by M.
+Each family isolates one effect and grows one parameter while keeping the
+output small, so that the measured time reflects the work an algorithm does
+beyond producing the output:
+
+=====================  ==========================================  =========================
+Family                 Effect                                      Query
+=====================  ==========================================  =========================
+``selective_line``     heavy hitters blow up ``R1 ⋈ R2``           4-line join
+``dangling_chain``     dangling part grows exponentially in k      k-line join, k = 2..10
+``triangle_skew``      ``|R1 ⋈ R2| = N^2/4`` but few triangles     triangle + tail (P7)
+``tail_reexploration`` many triangles share one tail that dies     triangle + tail (P7)
+=====================  ==========================================  =========================
+
+Every generator returns the relations (lists of integer pairs, no duplicates)
+together with a dict that describes the instance: its parameters, the size N of
+each relation, and the exact output size ``out``. Values that must not join are
+kept apart by adding multiples of the large offset :data:`M`.
 """
 
 from __future__ import annotations
 
-from .types import Relation
+from .types import Q7Instance, Relation
 
+#: Offset between value "namespaces"; values from different blocks never collide.
 M = 10_000_000
 
 
@@ -67,3 +82,48 @@ def dangling_chain(k: int, b: int = 4, light: int = 1000) -> tuple[list[Relation
             rel += [(-(90 * M + y * b + z), -(91 * M + y * b + z)) for y in range(b) for z in range(b)]
         rels.append(rel)
     return rels, {"k": k, "b": b, "light": light, "out": light}
+
+
+def triangle_skew(n: int) -> tuple[Q7Instance, dict]:
+    """Triangle + tail instance with ``|R1 ⋈ R2| = n^2/4`` but only ``n/2`` triangles.
+
+    R1 has ``n/2`` tuples ``(i, 0)`` and R2 has ``n/2`` tuples ``(0, j)``, so
+    the value ``A2 = 0`` is heavy on both sides of ``R1 ⋈ R2``. ``R3 = {(i, i)}``
+    closes the ``n/2`` triangles ``(i, 0, i)``, and the tail R4..R10 is an
+    identity chain on their A3 values, so ``OUT = n/2``. Every relation is padded
+    to ``n`` tuples with values that never join.
+    """
+    half = n // 2
+    R = {}
+    R[1] = [(i, 0) for i in range(half)] + [(M + i, M + i) for i in range(n - half)]
+    R[2] = [(0, j) for j in range(half)] + [(2 * M + j, 2 * M + j) for j in range(n - half)]
+    R[3] = [(i, i) for i in range(half)] + [(3 * M + i, 3 * M + i) for i in range(n - half)]
+    for r in range(4, 11):
+        R[r] = [(i, i) for i in range(half)] + [(r * M + i, r * M + i) for i in range(n - half)]
+    return R, {"N": n, "triangles": half, "r12": half * half, "out": half}
+
+
+def tail_reexploration(t: int, m: int = 20, f: int = 10) -> tuple[Q7Instance, dict]:
+    """``t`` triangles that share one A3 value, followed by a fan-out tail that dies.
+
+    The triangles are ``(s, M + s, 0)`` for ``s < t``, so they all meet the
+    tail at ``A3 = 0``. From there the tail has ``m`` values of A4; R5 and R7
+    each fan out by a factor ``f``, which gives ``m * f * f`` partial paths that
+    reach A7 (and, one-to-one, A8). R9 continues only one of them, so ``OUT = t``.
+
+    A decomposition reduces the tail once. GenericJoin explores all ``m * f * f``
+    partial paths again below every triangle, so its work grows linearly in t.
+    """
+    R = {1: [], 2: [], 3: []}
+    for s in range(t):
+        R[1].append((s, M + s))  # (A1, A2)
+        R[2].append((M + s, 0))  # (A2, A3), A3 = 0 is the shared value
+        R[3].append((s, 0))  # (A1, A3)
+    R[4] = [(0, 4 * M + x) for x in range(m)]  # A3 -> A4
+    R[5] = [(4 * M + x, 5 * M + x * f + y) for x in range(m) for y in range(f)]  # fan-out by f
+    R[6] = [(5 * M + v, 6 * M + v) for v in range(m * f)]  # one-to-one
+    R[7] = [(6 * M + v, 7 * M + v * f + y) for v in range(m * f) for y in range(f)]  # fan-out by f
+    R[8] = [(7 * M + w, 8 * M + w) for w in range(m * f * f)]  # one-to-one
+    R[9] = [(8 * M + 0, 9 * M)]  # only one partial path survives
+    R[10] = [(9 * M, 10 * M)]
+    return R, {"t": t, "m": m, "f": f, "tail_partial_paths": m * f * f, "out": t}

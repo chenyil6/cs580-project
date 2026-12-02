@@ -5,8 +5,10 @@ from __future__ import annotations
 import pytest
 
 from cs580joins import (
+    fhd_join,
     hash_join,
     load_dataset,
+    load_q7_dataset,
     load_relation,
     write_tuples,
     yannakakis_line,
@@ -40,6 +42,12 @@ def test_line_outputs(data_dir, results_dir, folder, tag, size):
     out = yannakakis_line([R[n] for n in ["R1", "R2", "R3", "R4"]])
     assert len(out) == size
     assert sorted(out) == _saved(results_dir / f"{tag}_output.txt")
+
+
+def test_problem7_output(data_dir, results_dir):
+    out = fhd_join(load_q7_dataset(data_dir / "problem7_triangle_tail"))
+    assert len(out) == 36
+    assert sorted(out) == _saved(results_dir / "p7_output.txt")
 
 
 def test_write_and_load_round_trip(tmp_path):

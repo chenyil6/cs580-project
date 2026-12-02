@@ -12,6 +12,16 @@ plus the synthetic instance generators and helpers used by the experiments in
 ``experiments/``. Relations are lists of integer tuples with set semantics.
 """
 
+from .cyclic import (
+    Q7_TAIL,
+    adjacency,
+    fhd_join,
+    generic_join,
+    ghd_join,
+    ghd_root_bag,
+    intersect,
+    triangle_wcoj,
+)
 from .datasets import load_dataset, load_q7_dataset, load_relation, write_tuples
 from .line_joins import (
     backward_semijoins,
@@ -23,22 +33,36 @@ from .line_joins import (
     yannakakis_line,
 )
 from .timing import machine_info, time_it, timed
+from .variable_orders import Q7_VARS, BudgetExceeded, generic_join_order, q7_atoms, reorder
 
 __version__ = "1.0.0"
 
 __all__ = [
+    "Q7_TAIL",
+    "Q7_VARS",
+    "BudgetExceeded",
+    "adjacency",
     "backward_semijoins",
     "binary_line_join",
+    "fhd_join",
     "forward_semijoins",
     "full_reducer_line",
+    "generic_join",
+    "generic_join_order",
+    "ghd_join",
+    "ghd_root_bag",
     "hash_join",
+    "intersect",
     "load_dataset",
     "load_q7_dataset",
     "load_relation",
     "machine_info",
     "nested_loop_join",
+    "q7_atoms",
+    "reorder",
     "time_it",
     "timed",
+    "triangle_wcoj",
     "write_tuples",
     "yannakakis_line",
 ]

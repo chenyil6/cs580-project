@@ -25,3 +25,11 @@ Environment: {'platform': 'macOS-27.2.1-arm64-arm-64bit', 'machine': 'arm64', 'p
   p3_intermediate_sizes: [2025500, 2025500, 500]
   speedup_p3_over_p2: 333.73
 
+[problem7]
+  generic_join_seconds_median: 2559.461 ms
+  ghd_seconds_median: 4.511 ms
+  fhd_seconds_median: 1.151 ms
+  output_size: 36
+  same_results_all_three: True
+  ghd_root_bag_R1_join_R2_size: 40748
+  triangle_count: 548
